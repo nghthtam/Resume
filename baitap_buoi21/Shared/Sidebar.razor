@@ -1,0 +1,97 @@
+@inherits LayoutComponentBase
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css">
+<style>
+    .nav--item {
+        letter-spacing: 0.05rem;
+    }
+
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Arial", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    }
+
+    .content {
+        margin-left: 17rem;
+        min-height: 100vh;
+        padding-top: 0;
+        width: calc(100vw - 17rem);
+    }
+
+    .nav-link {
+        color: rgba(255, 255, 255, 0.55);
+        transition: color 0.3s;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .nav-link:hover {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-link.active {
+        color: #fff !important;
+        font-weight: 600;
+    }
+</style>
+
+<div class="d-flex">
+    @* sidebar ne *@
+    <div class="sidebar d-flex flex-column align-items-center justify-content-center p-4"
+        style="width: 17rem; background-color: RGB(188, 93, 55); padding: 10px; ">
+        <nav>
+            @* Avatar *@
+            <div>
+                <img class="rounded-circle mb-4"
+                    src="https://bt-component-netcore.cybersoft.edu.vn/assets/img/profile.jpg" alt="avatar"
+                    style="width:160PX; height:160PX; border: 0.5rem solid rgba(255, 255, 255, 0.2); margin-top: 8px;margin-bottom: 16px !important;">
+            </div>
+
+            <ul class="nav flex-column fw-bold w-100 text-center">
+                <li class="nav--item">
+                    <a href="profile/#about" class="nav-link @(activeLink == "about" ? "active" : "")"
+                        @onclick='@(() => SetActive("about"))'>ABOUT</a>
+                </li>
+                <li class="nav--item">
+                    <a href="profile/#experience" class="nav-link @(activeLink == "experience" ? "active" : "")"
+                        @onclick='@(() => SetActive("experience"))'>EXPERIENCE</a>
+                </li>
+                <li class="nav--item">
+                    <a href="profile/#education" class="nav-link @(activeLink == "education" ? "active" : "")"
+                        @onclick='@(() => SetActive("education"))'>EDUCATION</a>
+                </li>
+                <li class="nav--item">
+                    <a href="profile/#skills" class="nav-link @(activeLink == "skills" ? "active" : "")"
+                        @onclick='@(() => SetActive("skills"))'>SKILLS</a>
+                </li>
+                <li class="nav--item">
+                    <a href="profile/#interests" class="nav-link @(activeLink == "interests" ? "active" : "")"
+                        @onclick='@(() => SetActive("interests"))'>INTERESTS</a>
+                </li>
+                <li class="nav--item">
+                    <a href="profile/#awards" class="nav-link @(activeLink == "awards" ? "active" : "")"
+                        @onclick='@(() => SetActive("awards"))'>AWARDS</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="content">
+        @Body
+    </div>
+</div>
+
+@code {
+    private string activeLink = "about"; // mặc định chọn About
+
+    private void SetActive(string linkId)
+    {
+        activeLink = linkId;
+    }
+}
